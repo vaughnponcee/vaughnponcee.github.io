@@ -139,7 +139,7 @@ img{-webkit-user-drag:none;user-drag:none}
 
 <section id="projects" class="fade">
   <h2>Projects</h2>
-  <p class="sub">Every repo, with one number that matters.</p>
+  <p class="sub">Shipped products and open-source projects.</p>
   <div class="tabs" id="tabs"></div>
   <div class="list" id="list"></div>
 </section>
@@ -158,8 +158,9 @@ img{-webkit-user-drag:none;user-drag:none}
 
 <script>
 (function(){
-  // Add a project: one line. Language can be anything (C++, C#, Lua...).
+  // Add a project on one line. The optional last field overrides the GitHub link.
   var P=[
+    ["Business Cat","AI","AI builder that turns a conversation into a responsive website or an app project with downloadable source.","Live product","JavaScript + Cloudflare Workers","https://businesscat.app/"],
     ["vox","AI","Hold-to-talk comedy voice bot: zero-LLM brain, Kokoro-82M voices in the browser, 9 languages.","0.35 ms replies","Python + JS"],
     ["token-budget-guard","AI","Packs a repo into an LLM context under a hard token cap.","80,358 to 1,299 tokens","Python"],
     ["local-agent-bus","AI","Routes tasks to local models within a VRAM budget, with an audit log.","32 tests","Python"],
@@ -185,7 +186,7 @@ img{-webkit-user-drag:none;user-drag:none}
     var n=0;render(0);setTimeout(function step(){n++;render(n);if(n<full.length)setTimeout(step,n%7===0?95:55);},450);
   })();
   var list=document.getElementById('list'),tabs=document.getElementById('tabs');
-    list.innerHTML=P.map(function(p){return '<a class="item" data-cat="'+p[1]+'" href="https://github.com/vaughnponcee/'+p[0]+'"><b>'+p[0]+'</b><p>'+p[2]+'</p><small>'+p[4]+' &middot; '+p[3]+'</small></a>';}).join('');
+  list.innerHTML=P.map(function(p){return '<a class="item" data-cat="'+p[1]+'" href="'+(p[5]||'https://github.com/vaughnponcee/'+p[0])+'"><b>'+p[0]+'</b><p>'+p[2]+'</p><small>'+p[4]+' &middot; '+p[3]+'</small></a>';}).join('');
   var cats=['All'];P.forEach(function(p){if(cats.indexOf(p[1])<0)cats.push(p[1]);});
   tabs.innerHTML=cats.map(function(c,i){return '<button type="button" aria-pressed="'+(i===0)+'">'+c+'</button>';}).join('');
   tabs.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
